@@ -1,5 +1,8 @@
 package workshop.account.entity;
 
+
+import workshop.account.exception.InsufficientBalanceException;
+
 public class Account {
 	//고객번호
 	private String custId;
@@ -7,6 +10,20 @@ public class Account {
 	private String acctId;
 	//잔액
 	private int balance;
+	
+	//default constructor
+	public Account() {
+		System.out.println(this.getClass().getName() + " 기본생성자 호출됨");// TODO Auto-generated constructor stub
+	}
+	
+	//생성자 중복정의(overloaded 
+	public Account(String custId, String acctId, int balance) {
+		this.custId = custId;
+		this.acctId = acctId;
+		this.balance = balance;
+	}
+
+
 	
 	//getter, setter method
 	
@@ -29,17 +46,25 @@ public class Account {
 	public int getBalance() {
 		return balance;
 	}
-
+	
+	
 	//입금
 	public void deposit(int amount) {
 		this.balance += amount;
 	}
 	
 	//출금
-	public void withdraw(int amount) {
-		this.balance -= amount;
+	public void withdraw(int amount) throws InsufficientBalanceException {
+		 if (amount > balance) {
+	            throw new InsufficientBalanceException("잔액이 부족합니다. 현재잔액은 = ", balance);
+	        }
+	        balance -= amount;
 	}
-	
-	
+
+	//Object 부모 클래스가 상속해준 toString() 메서드를 재정의(overriding)하기
+	@Override
+	public String toString() {
+		return "Account [custId=" + custId + ", acctId=" + acctId + ", balance=" + balance + "]";
+	}
 	
 }
