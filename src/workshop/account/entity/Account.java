@@ -23,8 +23,6 @@ public class Account {
 		this.balance = balance;
 	}
 
-
-	
 	//getter, setter method
 	
 	public String getCustId() {
@@ -55,10 +53,10 @@ public class Account {
 	
 	//출금
 	public void withdraw(int amount) throws InsufficientBalanceException {
-		 if (amount > balance) {
+		 if (amount > this.balance) {
 	            throw new InsufficientBalanceException("잔액이 부족합니다. 현재잔액은 = ", balance);
 	        }
-	        balance -= amount;
+	        this.balance -= amount;
 	}
 
 	//Object 부모 클래스가 상속해준 toString() 메서드를 재정의(overriding)하기
