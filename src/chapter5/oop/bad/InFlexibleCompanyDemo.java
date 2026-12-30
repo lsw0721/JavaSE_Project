@@ -6,7 +6,6 @@ public class InFlexibleCompanyDemo {
         MereClerk mereClerk1 = new MereClerk("철수", 100);
         MereClerk mereClerk2 = new MereClerk("영희", 100);
         Manager manager = new Manager("홍길동", 200);
-
         
         
         System.out.println("현재 월급입니다.");

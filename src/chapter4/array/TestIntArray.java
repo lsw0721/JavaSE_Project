@@ -3,22 +3,23 @@ package chapter4.array;
 public class TestIntArray {
 
 	public static void main(String[] args) {
-		//TODO int 타입의 1차원 배열을 연습해봄 완성을 덜함
+		//int 타입의 1차원 배열을 연습해봄 완성을 덜함
+		//int 타입의 배열을 선언
 		int[] numbers = null;
-		numbers = new int[10];
+		//int 타입 배열 초기화
+		numbers = new int[10];		
+		//int[] numbers = new int[10];
+		
 		numbers[0] = 10;
 		System.out.println(numbers);
 		System.out.println(numbers[0]);
-	
 		
-		System.out.println("기존 for loop 사용");
-		
-		for(int idx = 0; idx < numbers.length; idx++) {
+		System.out.println("기존 for Loop 사용");
+		for(int idx=0;idx < numbers.length;idx++) {
 			numbers[idx] = idx + 1;
 			System.out.println(numbers[idx]);
 		}
-		
-		System.out.println("enhanced for loop 사용");
+		System.out.println("Enhanced for Loop 사용");
 		for(int val : numbers) {
 			System.out.println(val);
 		}

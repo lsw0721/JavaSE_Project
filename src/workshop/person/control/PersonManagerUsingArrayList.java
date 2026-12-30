@@ -7,22 +7,20 @@ import workshop.person.entity.PersonEntity;
 
 public class PersonManagerUsingArrayList {
 	public static void main(String[] args) {
-		PersonEntity[] persons = new PersonEntity[10];
-		List<PersonEntity> personList = new ArrayList<>();//오른쪽은 자바 7부터 생략 가능
+		// ArrayList 선언 및 생성
+		List<PersonEntity> personList = new ArrayList<>();
 
 		PersonManagerUsingArrayList manager = new PersonManagerUsingArrayList();
-
 		manager.fillPersons(personList);
 
 		manager.showPerson(personList);
 		
-		char gender = '여';
-		System.out.println("성별 " + gender + " 은(는)");
+		char gender = '여';		
+		System.out.print("성별 " + gender + " 은(는)");
 		System.out.println(" " + manager.findByGender(personList, gender) + " 명 입니다.");
 		
 		String name = "김하늘";
 		manager.showPerson(personList, name);
-
 	}
 	
 	//PersonEntity 배열의 값을 출력하는 메서드
@@ -32,8 +30,9 @@ public class PersonManagerUsingArrayList {
 					"[이름] " + person.getName() + "\t [성별] " + person.getGender() + "\t [주소] " + person.getAddress());
 		}
 	}
-
-	//PersonEntity 배열의 값을 채워 넣는 메서드
+		
+	//List<PersonEntity> personList = new ArrayList<>();
+	//PersonEntity 배열에 값을 채워 넣는 메서드
 	public void fillPersons(List<PersonEntity> persons) {
 		persons.add(new PersonEntity("이성호", "7212121028102", "인천 계양구", "032-392-2932"));
 		persons.add(new PersonEntity("김하늘", "7302132363217", "서울 강동구", "02-362-1932"));
@@ -46,7 +45,7 @@ public class PersonManagerUsingArrayList {
 		persons.add(new PersonEntity("황재현", "7806231031101", "인천 중구", "032-327-2202"));
 		persons.add(new PersonEntity("최철수", "7601211025101", "인천 계양구", "032-122-7832"));
 	}
-	
+
 	// 입력받은 성별 값과 일치하는 PersonEntity 객체의 건수를 찾는 메서드
 	public int findByGender(List<PersonEntity> persons, char gender) {
 		int personCnt = 0;
@@ -59,15 +58,16 @@ public class PersonManagerUsingArrayList {
 	}
 	
 	//입력 받은 이름 값과 일치하는 PersonEntity 객체를 찾아서  세부정보를 출력하는 메서드
-		public void showPerson(List<PersonEntity> persons, String name) {
-			for (PersonEntity person : persons) {
-				if(person.getName().equals(name)) {
-					System.out.println("[이름] " + person.getName());
-					System.out.println("[성별] " + person.getGender());
-					System.out.println("[전화번호] " + person.getPhone());
-					System.out.println("[주소] " + person.getAddress());			
-					break;
-				}
+	public void showPerson(List<PersonEntity> persons, String name) {
+		for (PersonEntity person : persons) {
+			if(person.getName().equals(name)) {
+				System.out.println("[이름] " + person.getName());
+				System.out.println("[성별] " + person.getGender());
+				System.out.println("[전화번호] " + person.getPhone());
+				System.out.println("[주소] " + person.getAddress());			
+				break;
 			}
 		}
+	}
+	
 }

@@ -27,7 +27,6 @@ public class HelloWorld {
 	}
 	
 	
-	
 	public static void checkGender(String[] args) {
 		char gender = args[0].charAt(6);
 		if(gender == '1' || gender == '3') {

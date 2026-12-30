@@ -1,11 +1,9 @@
 package chapter5.oop.good;
 
 /*
- * 임플로이가 추상 클래스일때
- * Employee emp = new Employee(x)
- * Employee emp = new Manager(O)
- * */
-
+ * Employee emp = new Employee(); (X)
+ * Employee mgr = new Manager(); (O)
+ */
 public abstract class Employee {
 
 	private String name;
@@ -25,9 +23,12 @@ public abstract class Employee {
 		return this.name;
 	}
 
+	//concrete method
 	public double getSalary() {
 		return this.salary;
 	}
 	
+	//abstract method
 	public abstract void manageSalary(double rate);
+
 }

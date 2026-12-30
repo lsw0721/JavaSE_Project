@@ -8,11 +8,10 @@ public class PersonEntity {
 	private String phone;
 	
 	public PersonEntity() {
-		// TODO Auto-generated constructor stub
+		
 	}
 
 	public PersonEntity(String name, String ssn, String address, String phone) {
-		super();
 		this.name = name;
 		//this.ssn = ssn;
 		setSsn(ssn);
@@ -42,11 +41,11 @@ public class PersonEntity {
 
 	public void setSsn(String ssn) {
 		this.ssn = ssn;
-		//0101193214345
+		//0501011345789
 		char genderVal = ssn.charAt(6);
 		if(genderVal == '1' || genderVal == '3') {
 			setGender('남');
-		} else {
+		}else { //2,4
 			setGender('여');
 		}
 	}
@@ -66,6 +65,6 @@ public class PersonEntity {
 	public void setPhone(String phone) {
 		this.phone = phone;
 	}
-	
+		
 	
 }

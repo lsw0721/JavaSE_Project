@@ -1,14 +1,15 @@
 package workshop.book.entity;
 
+//소설을 나타내는 자식 클래스
 public class Novel extends Publication {
 	private String author;
 	private String genre;
-
+	
 	public Novel() {
 		
 	}
 
-	public Novel(String title, String publishingDate, int page, int price) {
+	public Novel(String title, String publishingDate, int page, int price, String author, String genre ) {
 		super(title, publishingDate, page, price);
 		this.author = author;
 		this.genre = genre;
@@ -29,5 +30,5 @@ public class Novel extends Publication {
 	public void setGenre(String genre) {
 		this.genre = genre;
 	}
-
+	
 }
